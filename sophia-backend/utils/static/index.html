@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sophia AI - Futuristic Assistant</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1a0033">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'sophia-dark': '#0a0a1a',
+                        'sophia-violet': '#3b1a5f',
+                        'sophia-blue': '#1e3a8a',
+                        'sophia-neon': '#00d4ff',
+                        'sophia-purple': '#8b5cf6'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        * { font-family: 'Inter', sans-serif; }
+        
+        .glass { 
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .neon-glow {
+            box-shadow: 
+                0 0 20px rgba(0, 212, 255, 0.5),
+                0 0 40px rgba(0, 212, 255, 0.3),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+        
+        .orb-glow {
+            box-shadow: 
+                0 0 50px rgba(139, 92, 246, 0.6),
+                0 0 100px rgba(0, 212, 255, 0.4),
+                0 0 200px rgba(59, 26, 95, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-sophia-dark via-sophia-violet to-sophia-blue min-h-screen overflow-hidden">
+    <!-- Particles Background -->
+    <canvas id="particles-canvas" class="fixed inset-0 z-0"></canvas>
+    
+    <!-- Main Screen -->
+    <div id="main-screen" class="h-screen flex flex-col justify-center items-center p-8 relative z-10">
+        <!-- AI Core Orb -->
+        <div class="relative mb-12">
+            <!-- Outer Ring -->
+            <div class="absolute inset-0 w-80 h-80 rounded-full bg-gradient-to-r from-sophia-purple via-sophia-neon to-sophia-blue animate-spin-slow opacity-30 blur-xl"></div>
+            <!-- Waveform -->
+            <div id="waveform" class="absolute inset-0 w-72 h-72 rounded-full flex items-center justify-center opacity-0 transition-all duration-500"></div>
+            <!-- Main Orb -->
+            <div id="ai-orb" class="w-72 h-72 bg-gradient-to-r from-sophia-purple via-purple-500 to-sophia-neon rounded-full relative orb-glow animate-pulse hover:animate-ping">
+                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-shimmer rounded-full"></div>
+                <div class="absolute inset-2 bg-sophia-dark rounded-full"></div>
+            </div>
+            <!-- Status Indicator -->
+            <div id="status-indicator" class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-sophia-neon rounded-full animate-ping opacity-0"></div>
+        </div>
+        
+        <!-- Title -->
+        <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-sophia-neon to-white bg-clip-text text-transparent mb-4 text-center">
+            Sophia AI
+        </h1>
+        
+        <!-- Learning Indicator -->
+        <div id="learning-indicator" class="glass px-8 py-4 rounded-2xl text-center text-white/80 text-lg max-w-md mx-auto opacity-0 transform translate-y-4 transition-all duration-700">
+            Ready to learn from you...
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="flex space-x-6 mt-16">
+            <!-- Mic Button -->
+            <button id="mic-btn" class="w-20 h-20 glass rounded-3xl flex items-center justify-center neon-glow hover:scale-110 transition-all duration-300 group relative overflow-hidden">
+                <svg class="w-10 h-10 text-sophia-neon group-hover:animate-bounce" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                    <path d="M17.91 10.73C17.76 9.47 17.33 8.26 16.72 7.14c-.85-1.49-2.05-2.73-3.72-3.36v-.99C13 2.38 12.62 2 12 2s-1 .38-1 .99v1c-.55.02-1 .46-1 .99v6c0 .55.45 1 .99 1h6.23c.55 0 1-.45 1-.99v-.73z"/>
+                    <path d="M19.67 14.73l-1.38-1.38A7.532 7.532 0 0 0 19.81 12a7.51 7.51 0 0 0-1.04-3.96l1.38-1.38c.38-.38.59-.88.59-1.41V5c0-1.38-1.12-2.5-2.5-2.5S15 3.62 15 5v1.25c0 .53.21 1.03.59 1.41l1.38 1.38A7.473 7.473 0 0 1 17 12c0 .85.18 1.65.48 2.38l-1.38 1.38c-.38.38-.59.88-.59 1.41V19c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5v-2.25c0-.53-.21-1.03-.59-1.42zM17 20h-2v-1h2v1z"/>
+                </svg>
+                <div class="absolute inset-0 bg-gradient-to-r from-sophia-neon/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            </button>
+            
+            <!-- Chat Button -->
+            <button id="chat-btn" class="w-20 h-20 glass rounded-3xl flex items-center justify-center neon-glow hover:scale-110 transition-all duration-300 group relative overflow-hidden">
+                <svg class="w-10 h-10 text-sophia-neon group-hover:animate-pulse" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2l8-8 8 8v-12c0-1.1-.9-2-2-2zm0 10l-8-8-8 8v-2l8-8 8 8v2z"/>
+                </svg>
+                <div class="absolute inset-0 bg-gradient-to-r from-sophia-purple/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Chat Screen -->
+    <div id="chat-screen" class="h-screen fixed inset-0 z-20 opacity-0 invisible translate-y-10 transition-all duration-700 flex flex-col bg-sophia-dark/95 backdrop-blur-xl">
+        <!-- Header -->
+        <div class="glass p-6 border-b border-white/10 flex items-center space-x-4">
+            <button id="back-btn" class="p-2 hover:bg-white/10 rounded-xl transition-all duration-200">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </button>
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-r from-sophia-purple to-sophia-neon rounded-2xl neon-glow animate-pulse"></div>
+                <div>
+                    <h2 class="text-xl font-bold text-white">Sophia</h2>
+                    <p class="text-sm text-white/60">Online</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Messages -->
+        <div id="messages" class="flex-1 overflow-y-auto p-6 space-y-6 pb-24">
+            <!-- Messages will be dynamically added here -->
+        </div>
+        
+        <!-- Input -->
+        <div class="glass p-6 border-t border-white/10">
+            <div class="flex items-end space-x-3">
+                <div class="flex-1 relative">
+                    <input id="message-input" type="text" placeholder="Type your message..." 
+                           class="w-full bg-transparent border border-white/20 rounded-2xl px-5 py-3 text-white placeholder-white/60 focus:outline-none focus:border-sophia-neon transition-all duration-300 pr-12">
+                    <button class="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-white/10 rounded-lg transition-all">
+                        <svg class="w-5 h-5 text-white/60" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14.046 2.242l1.771 1.771-5.618 5.618 5.618 5.618-1.771 1.771-5.618-5.618-5.618 5.618-1.771-1.771 5.618-5.618L2.237 3.994 4.008 2.223z"/>
+                        </svg>
+                    </button>
+                </div>
+                <button id="send-btn" class="w-12 h-12 glass rounded-3xl flex items-center justify-center neon-glow hover:scale-110 transition-all duration-300">
+                    <svg class="w-6 h-6 text-sophia-neon rotate-45" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mic Screen -->
+    <div id="mic-screen" class="h-screen fixed inset-0 z-20 opacity-0 invisible translate-y-10 transition-all duration-700 flex flex-col bg-sophia-dark/95 backdrop-blur-xl">
+        <!-- Header -->
+        <div class="glass p-6 border-b border-white/10 flex items-center justify-between">
+            <button id="mic-back-btn" class="p-3 hover:bg-white/10 rounded-2xl transition-all duration-200">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </button>
+            <div class="text-center">
+                <div class="w-3 h-3 bg-sophia-neon rounded-full animate-ping mx-auto mb-2"></div>
+                <p id="mic-status" class="text-white font-medium">Listening...</p>
+            </div>
+            <div class="w-12"></div>
+        </div>
+        
+        <!-- Waveform Visualization -->
+        <div class="flex-1 flex items-center justify-center p-8">
+            <div class="relative">
+                <div id="mic-orb" class="w-96 h-96 bg-gradient-to-r from-sophia-purple via-purple-500 to-sophia-neon rounded-full orb-glow animate-pulse relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-shimmer rounded-full"></div>
+                    <div id="mic-waveform" class="absolute inset-8 rounded-full flex items-end justify-around p-8 h-64"></div>
+                    <div class="absolute inset-16 bg-sophia-dark rounded-full"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="particles.js"></script>
+    <script src="app.js"></script>
+      <script src="sw.js"></script>
+</body>
+</html>
